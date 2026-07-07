@@ -1,0 +1,42 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Concerns\HasUuids;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Str;
+
+class cabanglandry extends Model
+{
+    //
+    use HasFactory, HasUuids, Notifiable;
+
+    public $incrementing = false;
+    public $keyType = 'string';
+
+    public static function uuid()
+    {
+        parent::uuid();
+        static::creating(function ($model) {
+            if (empty($model->{$model->getKeyName()})) {
+                $model->{$model->getKeyName()} = Str::uuid();
+            }
+        });
+    }
+
+    protected $table = 'cabanglandries';
+    protected $fillable = [
+        'kode_cabang',
+        'nama_cabang',
+        'alamat_cabang',
+        'telp_cabang',
+        'photo_cabang',
+    ];
+
+    public function users()
+    {
+        return $this->hasMany(User::class, 'cabanglandry_id');
+    }
+}
